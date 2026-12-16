@@ -15,10 +15,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
-
+from rest_framework_simplejwt.views import (
+    TokenRefreshView,
+    TokenBlacklistView,
+)
+ 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/products/',include('products.urls')),
+    path(
+        "api/auth/token/refresh/",
+        TokenRefreshView.as_view(),
+        name="token_refresh"
+    ),
+    path("api/auth/token/logout/",TokenBlacklistView.as_view()),
     path('api/cart/',include('cart.urls')),
     path('api/accounts/',include('accounts.urls')),
+    path('api/orders/',include('orders.urls')),
 ]

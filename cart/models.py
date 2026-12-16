@@ -10,7 +10,7 @@ class Cart(models.Model):
         return self.user.username
 
 class Cartitem(models.Model):
-    cartid=models.ForeignKey(Cart,on_delete=models.CASCADE)
+    cartid=models.ForeignKey(Cart,on_delete=models.CASCADE,related_name="items")
     productid=models.ForeignKey(products,on_delete=models.CASCADE)
     quantity=models.IntegerField()
 
